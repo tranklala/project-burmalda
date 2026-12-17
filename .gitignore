@@ -1,0 +1,12 @@
+build/
+build-*/
+dist/
+*.log
+*.zip
+third_party/raylib-5.5.tar.gz
+docs/menu-full.png
+docs/game-full.png
+docs/screenshot-full.png
+docs/screenshot-host*.png
+docs/print-*.png
+__pycache__/
