@@ -29,7 +29,7 @@ bool fail(std::string* error, const char* message) {
     return false;
 }
 
-}  // namespace
+}
 
 std::vector<uint8_t> encodeHello(const std::string& name) {
     ByteWriter w;
@@ -321,4 +321,4 @@ const char* messageName(MsgType type) {
     return "UNKNOWN";
 }
 
-}  // namespace gamza::proto
+}

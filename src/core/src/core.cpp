@@ -43,7 +43,7 @@ void carveCorridor(Dungeon& d, Rng& rng, Vec2 a, Vec2 b) {
 
 bool cellIsSpawnable(const Dungeon& d, int x, int y) {
     if (!d.isWalkable(x, y)) return false;
-    // Keep one cell away from the outer wall so monsters cannot hug geometry.
+
     return x > 1 && y > 1 && x < d.width - 2 && y < d.height - 2;
 }
 
@@ -85,7 +85,7 @@ std::vector<Vec2> reachableCells(const Dungeon& d, Vec2 start) {
     return result;
 }
 
-}  // namespace
+}
 
 float length(Vec2 v) { return std::sqrt(v.x * v.x + v.y * v.y); }
 
@@ -182,8 +182,6 @@ Dungeon generateDungeon(uint32_t seed, int floorNumber) {
         d.rooms.push_back(room);
     }
 
-    // Degenerate-but-safe fallback: even a hostile RNG must never leave the
-    // game without a room to spawn in.
     if (d.rooms.empty()) {
         d.rooms.push_back({4, 4, 7, 7});
     }
@@ -193,8 +191,6 @@ Dungeon generateDungeon(uint32_t seed, int floorNumber) {
                            std::min(d.height - 12, first.y + 12), 6, 6});
     }
 
-    // The first room is always the safe room; every later room is connected in
-    // a random L-shaped chain, then a few extra loops are carved.
     for (const Room& room : d.rooms) {
         carveRect(d, room.x, room.y, room.x + room.w - 1, room.y + room.h - 1);
     }
@@ -224,7 +220,6 @@ Dungeon generateDungeon(uint32_t seed, int floorNumber) {
     const int gateY = floorToCell(d.gate.y);
     d.setCell(gateX, gateY, Cell::Exit);
 
-    // Torches are placed on floor cells adjacent to a wall, mostly in rooms.
     for (const Room& room : d.rooms) {
         int torches = 0;
         for (int attempt = 0; attempt < 24 && torches < 3; ++attempt) {
@@ -335,8 +330,7 @@ bool circleBlocked(const Dungeon& d, Vec2 position, float radius) {
 Vec2 moveWithCollision(const Dungeon& d, Vec2 position, Vec2 delta, float radius) {
     const float len = length(delta);
     if (len < kEpsilon) return position;
-    // Avoid an unbounded loop on corrupt input, but 128 steps is far beyond any
-    // legal dash (0.4 m per tick).
+
     const int steps = std::min(128, std::max(1, static_cast<int>(std::ceil(len / 0.18f))));
     const Vec2 step = delta * (1.0f / static_cast<float>(steps));
     Vec2 out = position;
@@ -386,4 +380,4 @@ int rollMeleeDamage(Rng& rng, int floorNumber, bool* critical) {
 float playerWalkSpeed() { return 4.25f; }
 float playerSprintSpeed() { return 6.4f; }
 
-}  // namespace gamza
+}

@@ -12,7 +12,7 @@ struct MenuState {
     std::string name = "WANDERER";
     std::string host = "127.0.0.1";
     std::string port = "7777";
-    int focus = -1;  // 0 name, 1 host, 2 port
+    int focus = -1;
     bool connecting = false;
     bool statusError = false;
     bool hosting = false;
@@ -70,4 +70,4 @@ private:
     bool ready_ = false;
 };
 
-}  // namespace gamza::client
+}

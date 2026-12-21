@@ -42,7 +42,7 @@ struct Client {
     Clock::time_point created;
 };
 
-}  // namespace
+}
 
 struct GameServer::Impl {
     explicit Impl(ServerConfig cfg)
@@ -99,8 +99,6 @@ void GameServer::run() {
         frame = std::min(frame, 0.25f);
         accumulator += frame;
 
-        // Accept new connections. A client is only a full participant after a
-        // valid Hello, but it still reserves a slot while handshaking.
         for (int accepted = 0; accepted < 8; ++accepted) {
             if (!impl_->listener.waitReadable(0)) break;
             std::string peer;
@@ -123,7 +121,6 @@ void GameServer::run() {
             impl_->clients.push_back(std::make_unique<Client>(std::move(socket), peer));
         }
 
-        // Read and process packets.
         for (auto& clientPtr : impl_->clients) {
             Client& client = *clientPtr;
             if (client.closed) continue;
@@ -206,8 +203,6 @@ void GameServer::run() {
             }
         }
 
-        // Fixed-step simulation. If the machine stalls, drop time rather than
-        // spiral; the game is co-op, not a lockstep simulation.
         int steps = 0;
         while (accumulator >= kFixedDt && steps < 8) {
             impl_->world.tick(kFixedDt);
@@ -273,4 +268,4 @@ uint16_t GameServer::port() const { return impl_ ? impl_->config.port : 0; }
 
 uint32_t GameServer::seed() const { return impl_ ? impl_->config.seed : 0; }
 
-}  // namespace gamza::server
+}

@@ -127,11 +127,12 @@ cmake --build build -j"$(nproc)"
 
 Открыть порт в firewall провайдера/облака (Security Group): **TCP 7777**. Затем оба клиента (Windows + Linux/macOS) подключаются к публичному IP VPS.
 
-Docker-вариант:
+Linux-пакет `.deb`:
 
 ```bash
-docker build -t ashen-depths-server .
-docker run -d --name ashen -p 7777:7777/tcp --restart unless-stopped ashen-depths-server
+bash scripts/build-linux-deb.sh
+sudo apt install ./dist/ashen-depths_*.deb
+gamza_server --bind 0.0.0.0 --port 7777
 ```
 
 ## Переменные окружения

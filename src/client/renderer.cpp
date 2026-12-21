@@ -111,7 +111,7 @@ std::string floorName(int floor) {
     return names[(std::max(1, floor) - 1) % 6];
 }
 
-}  // namespace
+}
 
 MenuLayout menuLayout(int screenWidth, int screenHeight) {
     MenuLayout layout{};
@@ -827,4 +827,4 @@ void Renderer::drawMinimap(const ClientWorld& world, int localId) {
          10.0f, world.snapshot.cleared ? kAccent : Color{121, 92, 82, 255}, 1.5f);
 }
 
-}  // namespace gamza::client
+}

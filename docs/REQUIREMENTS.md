@@ -97,7 +97,7 @@ build\bin\gamza_game.exe
 - Авторитетный сервер 30 Гц, снапшоты 20 Гц.
 - До 2 игроков, отказ третьему, дисконнекты, ping/RTT.
 - Встроенный сервер для `HOST & PLAY` и выделенный `gamza_server`.
-- Кросс-сетевой сценарий: публичный IP + проброс TCP 7777, `ngrok tcp 7777`, `playit.gg` или VPS/Docker.
+- Кросс-сетевой сценарий: публичный IP + проброс TCP 7777, `ngrok tcp 7777`, `playit.gg` или VPS с Linux-сервером / `.deb`.
 
 **Проверка:**
 
@@ -121,10 +121,10 @@ build\bin\gamza_game.exe
 
 - `src/net/src/net.cpp` — `_WIN32` (WinSock2) / POSIX (`arpa/inet.h`, `sys/socket.h`, `select`, `fcntl`);
 - `CMakeLists.txt` — Windows prebuilt raylib, Linux/macOS `find_package`/`FetchContent`;
-- `Dockerfile` — Linux-сервер без GUI;
+- `CMakeLists.txt`, `packaging/ashen-depths.desktop`, `scripts/build-linux-deb.sh` — сборка и CPack-пакет `.deb` для Linux;
 - `docs/DEMO.md` — сценарий Windows + Linux.
 
-**Важно:** локально в этом окружении собрана и проверена Windows-версия (MinGW g++ 15.1, OpenGL 3.3 Intel UHD 630). Linux/macOS-ветки написаны и собираются теми же исходниками; для сдачи используйте Linux-машину/VPS и сценарий из DEMO.md. Не заявляйте «проверено на Linux», если не запускали — лучше сказать «код кроссплатформенный, Windows проверен, Linux-сервер разворачивается через Docker/инструкцию».
+**Важно:** локально в этом окружении собрана и проверена Windows-версия (MinGW g++ 15.1, OpenGL 3.3 Intel UHD 630). Linux/macOS-ветки собираются теми же исходниками; для сдачи используйте Linux-машину/виртуальную машину, соберите `.deb` через `scripts/build-linux-deb.sh` и пройдите сценарий из DEMO.md. Не заявляйте «проверено на Linux», если не запускали — лучше сказать «код кроссплатформенный, Windows проверен, Linux собирается и упаковывается в `.deb`».
 
 ## 4. Командный проект (до 2 человек)
 

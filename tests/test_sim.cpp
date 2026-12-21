@@ -56,14 +56,14 @@ TEST_CASE("Strafe follows the screen-right convention") {
 
     proto::Input input;
     input.sequence = 1;
-    input.moveX = 1.0f;  // D
-    input.yaw = 0.0f;    // camera looks toward +Z
+    input.moveX = 1.0f;
+    input.yaw = 0.0f;
     world.setInput(id, input);
     for (int i = 0; i < 10; ++i) world.tick(1.0f / 30.0f);
 
     const proto::Snapshot after = world.buildSnapshot(2, 1000);
     REQUIRE(after.players.size() == 1);
-    // With raylib's right-handed camera looking down +Z, screen-right is -X.
+
     CHECK(after.players[0].x < startX - 0.2f);
 }
 

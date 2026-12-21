@@ -1,6 +1,3 @@
-// Ashen Depths - shared game core.
-// This is the dynamic library boundary: all gameplay rules live here and are
-// used by the server, the client (prediction) and the unit tests.
 #pragma once
 
 #include <cstdint>
@@ -25,9 +22,6 @@ constexpr int kDungeonHeight = 45;
 constexpr float kPi = 3.14159265358979323846f;
 constexpr float kPlayerRadius = 0.28f;
 
-// World coordinates are in metres. X is east, Y is north (mapped to +Z in
-// raylib), and one dungeon cell is exactly 1x1 metre. Cell (x, y) covers
-// [x, x+1] x [y, y+1], so its centre is (x + 0.5, y + 0.5).
 struct Vec2 {
     float x = 0.0f;
     float y = 0.0f;
@@ -51,14 +45,12 @@ GAMZA_API float smoothStep(float t);
 GAMZA_API uint32_t hash32(uint32_t x);
 GAMZA_API uint32_t randomSeed();
 
-// Small deterministic PCG32. Deterministic generation is important: the
-// client regenerates the same dungeon from the seed the server sends.
 struct Rng {
     uint64_t state = 0x853c49e6748fea9bULL;
 
     GAMZA_API explicit Rng(uint64_t seed = 0x853c49e6748fea9bULL);
     GAMZA_API uint32_t nextU32();
-    GAMZA_API float nextFloat();                    // [0, 1)
+    GAMZA_API float nextFloat();
     GAMZA_API int range(int minInclusive, int maxInclusive);
     GAMZA_API bool chance(float probability);
 };
@@ -76,7 +68,6 @@ struct Room {
     int w = 0;
     int h = 0;
 
-    // Always the centre of a cell, never a cell boundary (important for even sizes).
     Vec2 center() const { return {x + static_cast<float>(w / 2) + 0.5f,
                                   y + static_cast<float>(h / 2) + 0.5f}; }
     bool containsCell(int cx, int cy) const {
@@ -122,27 +113,19 @@ struct Dungeon {
     }
 };
 
-// Generates a connected dungeon with rooms, corridors, torches and monster
-// spawn points. The same (seed, floor) always produces the same dungeon.
 GAMZA_API Dungeon generateDungeon(uint32_t seed, int floor);
 GAMZA_API bool validateDungeon(const Dungeon& dungeon, std::string* reason = nullptr);
 
-// Circle-vs-grid movement with wall sliding and sub-stepping, so high-speed
-// dashes cannot tunnel through a one-cell wall.
 GAMZA_API bool circleBlocked(const Dungeon& dungeon, Vec2 position, float radius);
 GAMZA_API Vec2 moveWithCollision(const Dungeon& dungeon, Vec2 position, Vec2 delta,
                                  float radius);
 GAMZA_API bool lineOfSight(const Dungeon& dungeon, Vec2 from, Vec2 to);
 
-// Melee attacks use a cone in front of the attacker. The target's body radius
-// is taken into account so large brutes can be hit at the edge of the arc.
 GAMZA_API bool inMeleeArc(Vec2 attacker, Vec2 forward, Vec2 target, float range,
                           float halfAngleRadians, float targetRadius = 0.0f);
 GAMZA_API int rollMeleeDamage(Rng& rng, int floor, bool* critical = nullptr);
 
-// The player-facing speed values also drive client-side prediction, so the
-// server and client cannot silently drift apart.
 GAMZA_API float playerWalkSpeed();
 GAMZA_API float playerSprintSpeed();
 
-}  // namespace gamza
+}

@@ -28,7 +28,7 @@ Dungeon makeBox() {
     return d;
 }
 
-}  // namespace
+}
 
 TEST_CASE("Rng is deterministic and bounded") {
     Rng a(12345);
@@ -132,7 +132,7 @@ TEST_CASE("Melee arc accepts front targets only") {
     CHECK(inMeleeArc(attacker, forward, {0.8f, 1.4f}, 2.0f, 0.8f));
     CHECK_FALSE(inMeleeArc(attacker, forward, {0.0f, -1.5f}, 2.0f, 0.8f));
     CHECK_FALSE(inMeleeArc(attacker, forward, {0.0f, 3.0f}, 2.0f, 0.8f));
-    // A big brute can be clipped by the edge of the cone's reach.
+
     CHECK(inMeleeArc(attacker, forward, {0.0f, 2.2f}, 2.0f, 0.5f, 0.4f));
 }
 

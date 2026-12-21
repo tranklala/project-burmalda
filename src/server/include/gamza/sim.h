@@ -1,5 +1,3 @@
-// Authoritative, headless simulation. The server owns all gameplay decisions;
-// clients only send inputs and render snapshots.
 #pragma once
 
 #include <array>
@@ -124,4 +122,4 @@ private:
     std::vector<proto::EventSnapshot> events_;
 };
 
-}  // namespace gamza::server
+}

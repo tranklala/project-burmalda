@@ -1,5 +1,3 @@
-// Thin cross-platform TCP layer. WinSock2 and POSIX sockets are hidden behind
-// this interface; the game only ever sees framed byte messages.
 #pragma once
 
 #include <cstddef>
@@ -56,8 +54,6 @@ bool extractFrames(std::vector<uint8_t>& buffer, std::vector<std::vector<uint8_t
 bool sendPacketBlocking(Socket& socket, const std::vector<uint8_t>& payload, int timeoutMs,
                         std::string* error = nullptr);
 
-// Buffers reads and writes because TCP is a byte stream, and turns it into
-// complete length-prefixed messages.
 class PacketStream {
 public:
     PacketStream() = default;
@@ -86,4 +82,4 @@ private:
 
 std::string socketErrorString();
 
-}  // namespace gamza::net
+}

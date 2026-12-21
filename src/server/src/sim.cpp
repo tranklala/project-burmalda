@@ -23,7 +23,7 @@ Vec2 rotate(Vec2 v, float radians) {
     return {v.x * c - v.y * s, v.x * s + v.y * c};
 }
 
-}  // namespace
+}
 
 SimWorld::SimWorld(uint32_t runSeed)
     : seed_(runSeed == 0 ? 1u : runSeed), floor_(1), rng_(static_cast<uint64_t>(runSeed) * 7919u + 17u) {
@@ -421,7 +421,7 @@ void SimWorld::updateMonsters(float dt) {
 
         monster.state = proto::MonsterChase;
         Vec2 desired = normalized(toTarget);
-        // Keep a little personal space so packs do not collapse into one point.
+
         for (const MonsterRuntime& other : monsters_) {
             if (&other == &monster || !other.alive) continue;
             const Vec2 away = monster.pos - other.pos;
@@ -436,7 +436,7 @@ void SimWorld::updateMonsters(float dt) {
                                         stats.radius);
         const float moved = distance(before, monster.pos);
         if (moved < stats.speed * dt * 0.25f) {
-            // Very small steering fallback: slide around the corner.
+
             const float angles[] = {0.85f, -0.85f, 1.55f, -1.55f};
             float bestMoved = moved;
             Vec2 bestPos = monster.pos;
@@ -590,4 +590,4 @@ proto::Snapshot SimWorld::buildSnapshot(uint32_t tick, uint32_t nowMs) {
     return snapshot;
 }
 
-}  // namespace gamza::server
+}

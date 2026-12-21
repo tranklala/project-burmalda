@@ -59,7 +59,6 @@ try {
                 }
             }
         } catch {
-            # The local ngrok API is not ready yet.
         }
     }
 

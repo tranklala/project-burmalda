@@ -68,7 +68,7 @@ std::string sanitizeName(std::string value) {
     return value;
 }
 
-}  // namespace
+}
 
 App::App() = default;
 App::~App() = default;
@@ -359,8 +359,7 @@ void App::updatePlaying(float dt) {
     }
 
     const Vector2 mouseDelta = GetMouseDelta();
-    // Raylib's right-handed camera looking down +Z has screen-right = -X.
-    // Decrease yaw on a rightward mouse delta so the view follows the mouse.
+
     cameraYaw_ = wrapAngle(cameraYaw_ - mouseDelta.x * 0.0026f);
     cameraPitch_ = clampf(cameraPitch_ + mouseDelta.y * 0.0021f, -0.10f, 0.82f);
 
@@ -416,4 +415,4 @@ void App::draw() {
     }
 }
 
-}  // namespace gamza::client
+}

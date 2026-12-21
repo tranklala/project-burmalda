@@ -61,4 +61,4 @@ private:
     float fps_ = 60.0f;
 };
 
-}  // namespace gamza::client
+}

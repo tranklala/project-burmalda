@@ -20,7 +20,7 @@ constexpr Rgba kBlood{210, 68, 55, 255};
 constexpr Rgba kSoul{99, 234, 220, 255};
 constexpr Rgba kRust{176, 92, 50, 255};
 
-}  // namespace
+}
 
 Vec2 ClientWorld::localPosition(int localId) const {
     if (predictionReady) return predictedLocal;
@@ -481,4 +481,4 @@ void Session::updatePrediction(float dt, const InputState& input) {
     }
 }
 
-}  // namespace gamza::client
+}

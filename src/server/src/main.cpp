@@ -30,7 +30,7 @@ void printUsage() {
         << "a cloud VM, or a TCP tunnel) and enter its public address in the client.\n";
 }
 
-}  // namespace
+}
 
 int main(int argc, char** argv) {
     gamza::server::ServerConfig config;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ashen Depths
+Comment=Two-player co-op dungeon roguelike
+Exec=gamza_game
+Terminal=false
+Categories=Game;
+Icon=applications-games

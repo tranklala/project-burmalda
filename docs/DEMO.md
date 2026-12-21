@@ -4,7 +4,7 @@
 
 ## 0. Подготовка за день
 
-- [ ] Собрать проект на Windows и на Linux-машине (или подготовить Linux-сервер/Docker).
+- [ ] Собрать проект на Windows и на Linux-машине (`bash scripts/build-linux-deb.sh` или CMake-сборка).
 - [ ] Проверить, что `build/bin` на Windows содержит `gamza_game.exe`, `gamza_server.exe`, `libgamza_core.dll`, `libwinpthread-1.dll`.
 - [ ] Заранее запустить `ngrok tcp 7777` или настроить проброс порта, если сети разные.
 - [ ] Отключить спящий режим, обновить драйверы, проверить звук не нужен.
@@ -111,7 +111,7 @@ build\bin\gamza_game.exe
 - `src/server/src/sim.cpp` — авторитетная симуляция;
 - `src/client/src/renderer.cpp` — PS1-рендер;
 - `tests/` — unit-тесты;
-- `Dockerfile` — Linux-сервер.
+- `CMakeLists.txt` — Windows prebuilt raylib, Linux/macOS `find_package`/`FetchContent`, CPack `.deb`.
 
 ## 6. Если сеть подвела
 
@@ -120,7 +120,7 @@ build\bin\gamza_game.exe
 1. **Локальный fallback:** два клиента на одной машине/в одной Wi-Fi сети (это всё ещё демонстрирует сеть, но не «разные сети»).
 2. **Скриншоты/видео** из `docs/`.
 3. **ngrok** как резервный туннель.
-4. **Docker-сервер на VPS**, если есть.
+4. **Linux-сервер на VPS**, если есть.
 
 Честно сказать: «Сетевая архитектура клиент-серверная, для разных сетей нужен публичный адрес; вот логи подключения и снапшоты, вот fallback в локальной сети».
 

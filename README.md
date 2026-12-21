@@ -74,7 +74,7 @@ build\bin\gamza_server.exe    # выделенный сервер (опцион�
 build\bin\gamza_server.exe --port 7777 --seed 2026
 ```
 
-Оба клиента нажимают **JOIN GAME** и вводят адрес сервера. Сервер можно держать на VPS/Linux (есть `Dockerfile`), а клиентов — на Windows и Linux.
+Оба клиента нажимают **JOIN GAME** и вводят адрес сервера. Сервер можно держать на VPS/Linux (собирается нативно, в том числе как `.deb`), а клиентов — на Windows и Linux.
 
 ### Через интернет без белого IP
 
@@ -167,18 +167,27 @@ gamza_server (headless) ───┘                         │
 
 Код не содержит Windows-only игровой логики. Сетевой слой разделён на WinSock2 и POSIX, raylib работает на Windows/Linux/macOS.
 
-**Linux (Ubuntu/Debian), клиент + сервер:**
+**Linux (Ubuntu/Debian), клиент + сервер + `.deb`:**
 
 ```bash
-sudo apt install build-essential cmake git \
+sudo apt install build-essential cmake git dpkg-dev \
   libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j"$(nproc)"
-ctest --test-dir build --output-on-failure
-./build/bin/gamza_game
+bash scripts/build-linux-deb.sh
+sudo apt install ./dist/ashen-depths_*.deb
+gamza_game
+gamza_server --port 7777
 ```
 
-Если raylib не установлен системно, CMake скачает raylib 5.5 через `FetchContent` (нужен интернет на этапе конфигурации). На macOS — те же команды, зависимости через Homebrew (`brew install cmake raylib`).
+Скрипт собирает проект, запускает тесты и создаёт `.deb` в `dist/`. В пакет входят `/usr/bin/gamza_game`, `/usr/bin/gamza_server`, `libgamza_core.so*`, `.desktop`-ярлык и документация. Если raylib не установлен системно, CMake скачает raylib 5.5 через `FetchContent` (нужен интернет на этапе конфигурации). На macOS — те же команды CMake, зависимости через Homebrew (`brew install cmake raylib`).
+
+**Сборка без пакета (Linux):**
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build -j"$(nproc)"
+ctest --test-dir build --output-on-failure
+sudo cmake --install build
+```
 
 **Linux-сервер без GUI (VPS):**
 
@@ -189,14 +198,7 @@ cmake --build build -j
 ./build/bin/gamza_server --port 7777
 ```
 
-**Docker:**
-
-```bash
-docker build -t ashen-depths-server .
-docker run --rm -p 7777:7777/tcp ashen-depths-server
-```
-
-Демонстрация требования «Windows + другая ОС»: на Windows запускается клиент, на Linux (или в Docker на VPS) — сервер/второй клиент. Пошаговый сценарий: [docs/DEMO.md](docs/DEMO.md).
+Демонстрация требования «Windows + другая ОС»: на Windows запускается клиент, на Linux — второй клиент (или Linux-сервер + Linux-клиент). Пошаговый сценарий: [docs/DEMO.md](docs/DEMO.md).
 
 ---
 
@@ -229,9 +231,9 @@ src/server/     SimWorld, GameServer, main
 src/client/     App, Session, Renderer (raylib)
 tests/          doctest
 third_party/    raylib 5.5 (Windows prebuilt), doctest
+packaging/      .desktop для Linux-пакета
 docs/           архитектура, сеть, демо, скриншоты
-scripts/        сборка и запуск
-Dockerfile      Linux-сервер для VPS
+scripts/        сборка Windows/Linux, запуск и туннель
 ```
 
 ---
@@ -240,7 +242,7 @@ Dockerfile      Linux-сервер для VPS
 
 | Роль | Зона ответственности |
 |---|---|
-| **Сетевой/серверный разработчик** | `sim.cpp`, `server.cpp`, `net.cpp`, протокол, интеграция, Docker/VPS |
+| **Сетевой/серверный разработчик** | `sim.cpp`, `server.cpp`, `net.cpp`, протокол, интеграция, `.deb`/VPS |
 | **Клиент/графика** | `renderer.cpp`, `app.cpp`, `session.cpp`, PS1-стиль, HUD, ввод |
 | **Вместе** | `gamza_core`, CMake, тесты, генерация, баланс, демо |
 
@@ -254,7 +256,7 @@ Dockerfile      Linux-сервер для VPS
 - Максимум **2 игрока** — это осознанное ограничение кооп-дизайна и протокола.
 - Нет звука и внешних ассетов: вся геометрия и текстуры процедурные, шрифт — встроенный raylib.
 - Anti-cheat отсутствует; сервер валидирует ввод, но не является защищённой коммерческой системой.
-- Локально проверена сборка **Windows / MinGW**. Linux/macOS-пути компилируются из общего кода; для сдачи используйте сценарий из [docs/DEMO.md](docs/DEMO.md).
+- Локально проверена сборка **Windows / MinGW**. Linux/macOS-пути собираются из общего кода; на Linux есть готовый скрипт сборки `.deb` (`scripts/build-linux-deb.sh`). Для сдачи используйте сценарий из [docs/DEMO.md](docs/DEMO.md).
 
 ---
 

@@ -157,4 +157,4 @@ private:
     Rng fxRng_{0x51F15EEDu};
 };
 
-}  // namespace gamza::client
+}

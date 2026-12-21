@@ -122,7 +122,7 @@ std::string endpointString(const sockaddr* address, socket_length length) {
     return "unknown";
 }
 
-}  // namespace
+}
 
 bool initializeSockets(std::string* error) {
 #if defined(_WIN32)
@@ -542,4 +542,4 @@ bool PacketStream::flush(bool& closed, std::string* error) {
     return true;
 }
 
-}  // namespace gamza::net
+}

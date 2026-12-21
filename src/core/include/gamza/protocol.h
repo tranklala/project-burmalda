@@ -1,9 +1,3 @@
-// Wire protocol for Ashen Depths.
-//
-// Transport is TCP with a 4-byte little-endian length prefix per message
-// (framing lives in gamza/net.h). Every message payload starts with a u16 type.
-// All integers are little-endian and floats are transported as IEEE-754 bits,
-// so Windows, Linux and macOS clients can play together.
 #pragma once
 
 #include <cstddef>
@@ -86,8 +80,6 @@ enum InputButton : uint32_t {
     ButtonSprint = 1u << 3,
 };
 
-// Deliberately tiny serialization helpers: no third-party dependency, explicit
-// endianness and hard bounds checks on every read.
 class ByteWriter {
 public:
     std::vector<uint8_t> data;
@@ -292,4 +284,4 @@ GAMZA_PROTO_API bool decodePong(const std::vector<uint8_t>& packet, uint32_t& cl
 GAMZA_PROTO_API bool messageType(const std::vector<uint8_t>& packet, MsgType& type);
 GAMZA_PROTO_API const char* messageName(MsgType type);
 
-}  // namespace gamza::proto
+}

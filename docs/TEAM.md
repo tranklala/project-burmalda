@@ -10,7 +10,7 @@
 - `src/core/include/gamza/protocol.h`, `src/core/src/protocol.cpp` — формат сообщений;
 - `src/server/src/sim.cpp` — авторитетная симуляция;
 - `src/server/src/server.cpp` — accept/recv/tick/broadcast;
-- Docker/VPS, проброс порта, туннели;
+- VPS, `.deb`-пакет, проброс порта, туннели;
 - интеграционные проверки `tools/probe_server.py`, два клиента.
 
 ### B. Клиент и графика
@@ -41,7 +41,7 @@
 | 8 | `feat: two-player revive, gate, floor transitions` | оба |
 | 9 | `test: core/protocol/sim coverage` | A |
 | 10 | `docs: demo, networking, screenshots` | B |
-| 11 | `build: docker, presets, portable windows folder` | A |
+| 11 | `build: deb packaging, presets, portable windows folder` | A |
 
 ## Как делить время
 

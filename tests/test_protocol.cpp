@@ -99,7 +99,7 @@ TEST_CASE("Malformed packets are rejected without crashing") {
     Snapshot snapshot;
     snapshot.players.push_back({1, 0, 0, 0, 0.0f, 0.0f, 0.0f, 1, 1});
     std::vector<uint8_t> bytes = encodeSnapshot(snapshot);
-    // Header starts at 17 bytes: type(2), tick(4), seed(4), time(4), floor(2), cleared(1).
+
     bytes[17] = 99;
     bytes[18] = 0;
     Snapshot decoded;
@@ -121,19 +121,15 @@ TEST_CASE("Framing handles partial, concatenated and malformed frames") {
     CHECK(packets[1] == b);
     CHECK(buffer.empty());
 
-    // Only part of the frame has arrived: nothing is emitted, and the bytes
-    // stay buffered for the next read.
     buffer.assign(framed.begin(), framed.begin() + 5);
     packets.clear();
     CHECK(net::extractFrames(buffer, packets));
     CHECK(packets.empty());
     CHECK(buffer.size() == 5);
 
-    // A zero-length frame is a protocol error, not a valid message.
     std::vector<uint8_t> bad = {0, 0, 0, 0};
     CHECK_FALSE(net::extractFrames(bad, packets));
 
-    // Huge declared frame is rejected before allocating.
     std::vector<uint8_t> huge = {0xff, 0xff, 0xff, 0x7f};
     CHECK_FALSE(net::extractFrames(huge, packets));
 }
